@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品總覽文字版｜祐誠作品島</title>
+  <meta name="description" content="祐誠老師 10 款原創自製教學與生活網站完整清單與課堂 QR Code。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    :root {
+      --c-cloud-blue: #90AFC5;
+      --c-cloud-blue-deep: #5A829E;
+      --c-warm-sand: #D9C9B1;
+      --c-cream-white: #F5F1EA;
+      --c-rock-grey: #8E847A;
+      --c-ink: #352F29;
+      --c-ink-sub: #5E564E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      color: var(--c-ink);
+      background-color: var(--c-cream-white);
+      background-image:
+        linear-gradient(to right, rgba(142, 132, 122, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(142, 132, 122, 0.12) 1px, transparent 1px);
+      background-size: 44px 44px;
+      min-height: 100vh;
+      padding: 28px 18px 64px;
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 22px 26px;
+      box-shadow: 0 12px 32px -6px rgba(142, 132, 122, 0.16);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .topbar h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .topbar p {
+      font-size: 0.9rem;
+      color: var(--c-ink-sub);
+    }
+
+    .nav-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--c-cloud-blue-deep);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: #436781; }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(142, 132, 122, 0.3);
+      color: var(--c-ink);
+    }
+
+    .btn-outline:hover { border-color: var(--c-cloud-blue); }
+
+    .island-section {
+      margin-bottom: 30px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 14px;
+    }
+
+    .section-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .section-sub {
+      font-size: 0.84rem;
+      color: var(--c-ink-sub);
+      margin-left: auto;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 24px -4px rgba(142, 132, 122, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(144, 175, 197, 0.25), rgba(217, 201, 177, 0.35));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .card h3 {
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .card-host {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--c-rock-grey);
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--c-ink-sub);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: rgba(217, 201, 177, 0.36);
+      color: var(--c-ink);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .qr-box {
+      display: none;
+      margin-top: 8px;
+      padding: 12px;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid rgba(142, 132, 122, 0.22);
+      text-align: center;
+    }
+
+    .qr-box.open { display: block; }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.84rem;
+      color: var(--c-rock-grey);
+    }
+
+    @media (max-width: 680px) {
+      .section-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <h1>🏝️ 祐誠作品島｜文字版作品總覽</h1>
+        <p>完整收錄 5 座主題作品島、10 款原創自製教育與生活網頁工具</p>
+      </div>
+      <div class="nav-btns">
+        <a class="btn btn-primary" href="index.html">← 返回 3D 作品島</a>
+        <a class="btn btn-outline" href="https://star1123-cheng.github.io/AI-Tools-Dashboard/" target="_blank" rel="noopener noreferrer">🧭 143 款 AI 工具儀表板 ↗</a>
+      </div>
+    </header>
+
+    <main id="catalogRoot"></main>
+
+    <footer>Created by 祐誠老師 · 祐誠作品島（純靜態零追蹤網頁）</footer>
+  </div>
+
+  <script type="module">
+    import { ISLANDS } from './data/works.js';
+
+    function makeQr(url) {
+      const box = document.createElement('div');
+      if (typeof window.qrcode !== 'function') {
+        box.textContent = url;
+        return box;
+      }
+      const qr = window.qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      const n = qr.getModuleCount();
+      const cell = 4, margin = 10, size = n * cell + margin * 2;
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
+      svg.setAttribute('width', '140');
+      svg.setAttribute('height', '140');
+      const bg = document.createElementNS(ns, 'rect');
+      bg.setAttribute('width', String(size));
+      bg.setAttribute('height', String(size));
+      bg.setAttribute('fill', '#ffffff');
+      svg.appendChild(bg);
+      let d = '';
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (qr.isDark(r, c)) {
+            d += `M${margin + c * cell} ${margin + r * cell}h${cell}v${cell}h-${cell}z`;
+          }
+        }
+      }
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('fill', '#352F29');
+      svg.appendChild(path);
+      box.appendChild(svg);
+      return box;
+    }
+
+    const root = document.getElementById('catalogRoot');
+    ISLANDS.filter(i => !i.isHub).forEach((island) => {
+      const sec = document.createElement('section');
+      sec.className = 'island-section';
+
+      const head = document.createElement('div');
+      head.className = 'section-head';
+
+      const code = document.createElement('span');
+      code.className = 'section-code';
+      code.style.background = island.badgeColor;
+      code.textContent = island.code;
+
+      const title = document.createElement('h2');
+      title.className = 'section-title';
+      title.textContent = island.name;
+
+      const sub = document.createElement('span');
+      sub.className = 'section-sub';
+      sub.textContent = island.zone;
+
+      head.append(code, title, sub);
+      sec.appendChild(head);
+
+      const grid = document.createElement('div');
+      grid.className = 'cards-grid';
+
+      island.works.forEach((w) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        const topWrap = document.createElement('div');
+        const top = document.createElement('div');
+        top.className = 'card-top';
+
+        const ico = document.createElement('div');
+        ico.className = 'card-icon';
+        ico.textContent = w.icon;
+
+        const info = document.createElement('div');
+        const h3 = document.createElement('h3');
+        h3.textContent = w.name;
+        const host = document.createElement('div');
+        host.className = 'card-host';
+        host.textContent = w.hostType;
+        info.append(h3, host);
+        top.append(ico, info);
+
+        const p = document.createElement('p');
+        p.style.marginTop = '12px';
+        p.textContent = w.fullDesc || w.shortDesc;
+
+        const tags = document.createElement('div');
+        tags.className = 'tags';
+        tags.style.marginTop = '12px';
+        (w.tags || []).forEach((t) => {
+          const sp = document.createElement('span');
+          sp.className = 'tag';
+          sp.textContent = '#' + t;
+          tags.appendChild(sp);
+        });
+
+        topWrap.append(top, p, tags);
+
+        const bottomWrap = document.createElement('div');
+        const acts = document.createElement('div');
+        acts.className = 'card-actions';
+
+        const open = document.createElement('a');
+        open.className = 'btn btn-primary';
+        open.href = w.url;
+        open.target = '_blank';
+        open.rel = 'noopener noreferrer';
+        open.textContent = '開啟作品 ↗';
+
+        const fly = document.createElement('a');
+        fly.className = 'btn btn-outline';
+        fly.href = 'index.html#' + island.id;
+        fly.textContent = '🏝️ 在 3D 島檢視';
+
+        const qrBox = document.createElement('div');
+        qrBox.className = 'qr-box';
+        let built = false;
+
+        const qrBtn = document.createElement('button');
+        qrBtn.type = 'button';
+        qrBtn.className = 'btn btn-outline';
+        qrBtn.textContent = '📱 QR';
+        qrBtn.addEventListener('click', () => {
+          if (!built) {
+            qrBox.appendChild(makeQr(w.url));
+            built = true;
+          }
+          qrBox.classList.toggle('open');
+        });
+
+        acts.append(open, fly, qrBtn);
+        bottomWrap.append(acts, qrBox);
+        card.append(topWrap, bottomWrap);
+        grid.appendChild(card);
+      });
+
+      sec.appendChild(grid);
+      root.appendChild(sec);
+    });
+  </script>
+</body>
+</html>

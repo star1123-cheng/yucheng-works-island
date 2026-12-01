@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>祐誠作品島｜Yucheng Works Island</title>
+  <meta name="description" content="祐誠老師原創 10 款教學遊戲、班級經營、設計工具與心靈療癒網頁的 3D 互動六角浮島。">
+  <meta name="theme-color" content="#90AFC5">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Pinned Three.js r160 ES Modules & Offline QR Generator -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+</head>
+<body data-time="day">
+  <!-- Loading Splash -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-hex"></div>
+    <div class="loading-text" id="loadingText">正在展開祐誠作品島...</div>
+    <a href="works.html" style="font-size: 0.82rem; color: #5A829E; font-weight: 700;">若需純文字版，點此前往作品總覽 →</a>
+  </div>
+
+  <!-- 3D WebGL Canvas & Floating CSS2D Pins -->
+  <div id="stage" aria-label="祐誠作品島 3D 互動地圖"></div>
+  <div class="label-layer" id="labelLayer"></div>
+
+  <!-- Top HUD -->
+  <header class="top-hud">
+    <section class="hero-card" id="heroCard">
+      <div class="hero-top-row">
+        <div class="hero-brand">
+          <h1 class="hero-title">祐誠作品島</h1>
+          <span class="hero-en">WORKS ISLAND</span>
+        </div>
+        <button type="button" class="btn-collapse" id="btnCollapseHero" title="收合或展開簡介">－</button>
+      </div>
+      <div class="hero-meta">
+        <span>5 座主題作品島 · 10 件原創自製作品</span>
+        <span class="passport-pill" id="passportPill">探索護照 0 / 6</span>
+      </div>
+      <p class="hero-sub">點選海面上的六角浮島，探索課堂互動遊戲、班級經營、配色閱讀與教師療癒小站。</p>
+      <nav class="hero-links" aria-label="快捷導覽">
+        <a class="hero-link" href="works.html">📋 文字版作品總覽</a>
+        <a class="hero-link" href="https://star1123-cheng.github.io/AI-Tools-Dashboard/" target="_blank" rel="noopener noreferrer">🧭 前往 143 款 AI 教學工具儀表板 ↗</a>
+      </nav>
+    </section>
+
+    <div class="hud-right">
+      <button type="button" class="btn-checkin" id="btnOpenCheckin">
+        <span>🦦</span>
+        <span>
+          訪客打卡
+          <span class="btn-checkin-sub">選隻小動物登島留足跡</span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Island Detail Side Drawer -->
+  <aside class="island-drawer" id="islandDrawer" aria-label="島嶼作品詳細資訊">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-badge-row">
+          <span class="drawer-code" id="drawerCode">ISLAND 00</span>
+          <span class="drawer-zone" id="drawerZone">入口起點</span>
+        </div>
+        <h2 class="drawer-title" id="drawerTitle">序章港灣</h2>
+        <p class="drawer-subtitle" id="drawerSubtitle"></p>
+      </div>
+      <button type="button" class="btn-close" id="btnDrawerClose" title="關閉面板">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer-nav">
+      <button type="button" class="btn-secondary" id="btnPrevIsland">‹ 上一座島</button>
+      <button type="button" class="btn-secondary" id="btnNextIsland">下一座島 ›</button>
+    </div>
+  </aside>
+
+  <!-- Auto Tour Floating Controls -->
+  <div class="tour-banner" id="tourBanner" role="status">
+    <span class="tour-status" id="tourStatus">導覽準備中</span>
+    <button type="button" class="tour-btn" id="btnTourTogglePlay">暫停</button>
+    <button type="button" class="tour-btn" id="btnTourNext">下一站</button>
+    <button type="button" class="tour-btn danger" id="btnTourStop">結束</button>
+  </div>
+
+  <!-- More Options Popover -->
+  <div class="more-popover" id="morePopover" aria-label="地圖與日夜設定">
+    <div class="popover-section">
+      <div class="popover-label">🌤️ 島上時光・日夜循環</div>
+      <div class="time-grid">
+        <button type="button" class="time-btn" data-time="dawn">🌅 清晨</button>
+        <button type="button" class="time-btn active" data-time="day">☀️ 白天</button>
+        <button type="button" class="time-btn" data-time="sunset">🌇 黃昏</button>
+        <button type="button" class="time-btn" data-time="night">🌙 夜晚</button>
+      </div>
+    </div>
+    <div class="popover-section">
+      <div class="popover-label">🗺️ 視角與場景細節</div>
+      <div class="toggle-row">
+        <button type="button" class="chip-toggle" id="btnTopView">🔭 正上方俯視</button>
+        <button type="button" class="chip-toggle active" id="btnToggleVillagers">🚶 島上小人</button>
+        <button type="button" class="chip-toggle active" id="btnToggleBridges">🌉 跨海拱橋</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Floating Dock -->
+  <nav class="bottom-dock" aria-label="主工具列">
+    <button type="button" class="dock-btn" id="btnDockOverview" title="回到群島全景">
+      <span>🏝️</span><span class="dock-txt">全景</span>
+    </button>
+    <button type="button" class="dock-btn" id="btnDockHub" title="前往 00 序章港灣">
+      <span>⚓</span><span class="dock-txt">序章港</span>
+    </button>
+    <div class="dock-divider"></div>
+    <button type="button" class="dock-btn" id="btnDockSearch" title="搜尋所有自製作品">
+      <span>🔎</span><span class="dock-txt">找作品</span>
+    </button>
+    <button type="button" class="dock-btn" id="btnDockTour" title="自動環島導覽">
+      <span>⛵</span><span class="dock-txt">導覽</span>
+    </button>
+    <button type="button" class="dock-btn" id="btnDockMore" title="日夜光影與更多選項">
+      <span>✨</span><span class="dock-txt">時光</span>
+    </button>
+  </nav>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="searchModalTitle">🔎 搜尋祐誠老師自製作品（10 件）</h2>
+        <button type="button" class="btn-close" id="btnCloseSearch">✕</button>
+      </div>
+      <div class="modal-content">
+        <input type="text" id="searchInput" class="search-input" placeholder="輸入作品名稱、關鍵字（例如：拔河、密室、班級、配色、論文）..." autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visitor Check-in Modal -->
+  <div class="modal-backdrop" id="visitorModal" role="dialog" aria-modal="true" aria-labelledby="visitorModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="visitorModalTitle">🦦 訪客登島打卡＆探索護照</h2>
+        <button type="button" class="btn-close" id="btnCloseVisitor">✕</button>
+      </div>
+      <div class="modal-content">
+        <div class="popover-label">1. 選擇陪你逛島的動物小夥伴</div>
+        <div class="picker-grid" id="animalPickerGrid"></div>
+
+        <div class="popover-label" style="margin-top: 16px;">2. 挑選專屬披風顏色（雲霧四色）</div>
+        <div class="color-row" id="outfitColorRow"></div>
+
+        <div class="popover-label" style="margin-top: 16px;">3. 旅人稱呼（選填，僅存本機）</div>
+        <input type="text" id="visitorNickname" class="search-input" maxlength="12" placeholder="例如：愛探索的老師（留空則顯示動物名）">
+
+        <div class="passport-box" id="passportModalInfo"></div>
+
+        <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+          <button type="button" class="btn-primary" id="btnConfirmCheckin" style="flex: none; padding: 11px 24px;">
+            ⛵ 帶著小夥伴登島！
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast, Watermark & Controls Hint -->
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+  <div class="watermark-badge">Created by 祐誠老師</div>
+  <div class="hint-pill">拖曳旋轉視角 · 滾輪縮放 · 點島看作品</div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
