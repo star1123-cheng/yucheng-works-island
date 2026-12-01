@@ -96,10 +96,10 @@ export class IslandScene {
     this.showVillagers = true;
     this.showBridges = true;
 
-    // Camera animation targets
+    // Camera animation targets (dynamically framed to keep all 7 pins comfortably inside viewport)
     this.camAnim = null;
-    this.defaultCamPos = new THREE.Vector3(0, 26, 30);
-    this.defaultTarget = new THREE.Vector3(0, 0.5, 0);
+    this.defaultCamPos = this._computeOverviewCamPos();
+    this.defaultTarget = new THREE.Vector3(0, 0.4, -2.2);
 
     this.raycaster = new THREE.Raycaster();
     this.pointer = new THREE.Vector2();
@@ -117,6 +117,12 @@ export class IslandScene {
 
     this.setTimeOfDay('day', true);
     this._animate();
+  }
+
+  _computeOverviewCamPos() {
+    const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+    const scale = aspect < 1.0 ? 1.48 : (aspect < 1.35 ? 1.28 : 1.08);
+    return new THREE.Vector3(0, 27 * scale, 31 * scale);
   }
 
   _initRenderer() {
@@ -971,9 +977,8 @@ export class IslandScene {
   resetOverview() {
     this.activeIslandId = null;
     this.pinElements.forEach(pin => pin.classList.remove('active'));
-    const isMobile = window.innerWidth <= 900;
-    const pos = isMobile ? new THREE.Vector3(0, 32, 36) : this.defaultCamPos.clone();
-    this._flyCamera(pos, this.defaultTarget.clone(), 800);
+    this.defaultCamPos = this._computeOverviewCamPos();
+    this._flyCamera(this.defaultCamPos.clone(), this.defaultTarget.clone(), 800);
   }
 
   setTopView() {
