@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   tagline: '國小教學遊戲 × 班級經營 × 設計工具 × 心靈療癒的 3D 數位群島',
   author: '祐誠老師',
   dashboardUrl: 'https://star1123-cheng.github.io/AI-Tools-Dashboard/',
-  dashboardLabel: 'AI 教學工具儀表板（143 款）'
+  dashboardLabel: 'AI 教學工具儀表板（145 款）'
 };
 
 export const ANIMAL_COMPANIONS = [
@@ -31,7 +31,7 @@ export const ISLANDS = [
     code: '00',
     name: '序章港灣',
     zone: '入口起點',
-    subtitle: '歡迎登島！從中央燈塔出發，探索祐誠老師的 10 款原創教學與生活網頁作品。',
+    subtitle: '歡迎登島！從中央燈塔出發，探索祐誠老師的 11 款原創教學與生活網頁作品。',
     q: 0,
     r: 0,
     elevation: 0.45,
@@ -89,10 +89,20 @@ export const ISLANDS = [
         name: '顏料大作戰',
         shortDesc: '槍戰類學習遊戲',
         fullDesc: '結合色彩塗鴉射擊感與學科答題機制的互動學習遊戲，讓學生在快節奏的顏料攻防中邊玩邊複習。',
-        url: 'https://paint-battle.onrender.com',
-        hostType: 'Render Web App',
+        url: 'https://paint-battle-tw.netlify.app/',
+        hostType: 'Netlify Web App',
         icon: '🎨',
         tags: ['遊戲化學習', '互動射擊', '課堂複習']
+      },
+      {
+        id: 'vibe-coding-game-lab',
+        name: 'Vibe Coding｜六堂課互動學習單',
+        shortDesc: '專為國小高年級設計，6 堂獨立單節課互動網頁與跨電腦進度接力',
+        fullDesc: '專為國小高年級的學生設計。拆分為 6 個獨立單節課互動網頁，實現跨節課、跨電腦進度接力，引導學生一步步體驗 Vibe Coding 創作樂趣。',
+        url: 'https://star1123-cheng.github.io/vibe-coding-game-lab/',
+        hostType: 'GitHub Pages',
+        icon: '💻',
+        tags: ['學習單', '遊戲化學習', 'Vibe Coding']
       }
     ]
   },
@@ -239,7 +249,7 @@ export const ISLANDS = [
     code: '06',
     name: '工具全覽港',
     zone: '跨海傳送門',
-    subtitle: '想要更多教學備課與行政 AI 工具？從這裡搭船直達 143 款完整儀表板！',
+    subtitle: '想要更多教學備課與行政 AI 工具？從這裡搭船直達 145 款完整儀表板！',
     q: 0,
     r: -1,
     elevation: 0.12,
@@ -253,12 +263,12 @@ export const ISLANDS = [
       {
         id: 'ai-tools-dashboard',
         name: 'AI 教育與教學工具全彙整 智慧儀表板',
-        shortDesc: '收錄 143 款教育現場實用 AI 工具與教學資源',
+        shortDesc: '收錄 145 款教育現場實用 AI 工具與教學資源',
         fullDesc: '涵蓋自製網站、綜合教學平台、學科與特教教材、測驗評量與班管、創意遊戲與行政評語六大分類，支援即時搜尋、收藏與 JSON／CSV 匯出。',
         url: 'https://star1123-cheng.github.io/AI-Tools-Dashboard/',
         hostType: 'GitHub Pages',
         icon: '🧭',
-        tags: ['143 款工具', '六大分類', '跨海傳送']
+        tags: ['145 款工具', '六大分類', '跨海傳送']
       }
     ]
   }
