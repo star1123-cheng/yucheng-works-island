@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   tagline: '國小教學遊戲 × 班級經營 × 設計工具 × 心靈療癒的 3D 數位群島',
   author: '祐誠老師',
   dashboardUrl: 'https://star1123-cheng.github.io/AI-Tools-Dashboard/',
-  dashboardLabel: 'AI 教學工具儀表板（145 款）'
+  dashboardLabel: 'AI 教學工具儀表板（147 款）'
 };
 
 export const ANIMAL_COMPANIONS = [
@@ -31,7 +31,7 @@ export const ISLANDS = [
     code: '00',
     name: '序章港灣',
     zone: '入口起點',
-    subtitle: '歡迎登島！從中央燈塔出發，探索祐誠老師的 11 款原創教學與生活網頁作品。',
+    subtitle: '歡迎登島！從中央燈塔出發，探索祐誠老師的 13 款原創教學與生活網頁作品。',
     q: 0,
     r: 0,
     elevation: 0.45,
@@ -103,6 +103,16 @@ export const ISLANDS = [
         hostType: 'GitHub Pages',
         icon: '💻',
         tags: ['學習單', '遊戲化學習', 'Vibe Coding']
+      },
+      {
+        id: 'mathcard-arena',
+        name: 'Mathcard 數域決戰',
+        shortDesc: '數學卡牌遊戲',
+        fullDesc: '結合策略出牌與數學運算的互動卡牌對戰遊戲，讓學生在競技思考中練就敏銳數感。',
+        url: 'https://mathcard-arena.vercel.app/',
+        hostType: 'Vercel Web App',
+        icon: '🃏',
+        tags: ['遊戲化學習', '數學卡牌', '課堂競技']
       }
     ]
   },
@@ -248,8 +258,8 @@ export const ISLANDS = [
     id: 'island-06',
     code: '06',
     name: '工具全覽港',
-    zone: '跨海傳送門',
-    subtitle: '想要更多教學備課與行政 AI 工具？從這裡搭船直達 145 款完整儀表板！',
+    zone: '圖鑑與跨海傳送',
+    subtitle: '收錄網站原理入門圖鑑，並可搭船直達 147 款完整 AI 教學工具儀表板！',
     q: 0,
     r: -1,
     elevation: 0.12,
@@ -261,25 +271,37 @@ export const ISLANDS = [
     isPortal: true,
     works: [
       {
+        id: 'web-anatomy-guide',
+        name: '網站運作入門圖鑑',
+        shortDesc: '介紹網站各種構成元素，方便程式小白理解',
+        fullDesc: '以視覺化圖鑑方式拆解網頁前端、後端、伺服器、網域與互動元素，幫助零基礎師生快速看懂網站是如何運作的。',
+        url: 'https://claude.ai/artifact/Uox6uK9VRhmNh6ejjQvBYJ',
+        hostType: 'Claude Artifact',
+        icon: '🗺️',
+        tags: ['網站基礎', 'UI', '素養備課']
+      },
+      {
         id: 'ai-tools-dashboard',
         name: 'AI 教育與教學工具全彙整 智慧儀表板',
-        shortDesc: '收錄 145 款教育現場實用 AI 工具與教學資源',
+        shortDesc: '收錄 147 款教育現場實用 AI 工具與教學資源',
         fullDesc: '涵蓋自製網站、綜合教學平台、學科與特教教材、測驗評量與班管、創意遊戲與行政評語六大分類，支援即時搜尋、收藏與 JSON／CSV 匯出。',
         url: 'https://star1123-cheng.github.io/AI-Tools-Dashboard/',
         hostType: 'GitHub Pages',
         icon: '🧭',
-        tags: ['145 款工具', '六大分類', '跨海傳送']
+        isPortalLink: true,
+        tags: ['147 款工具', '六大分類', '跨海傳送']
       }
     ]
   }
 ];
 
-// 取得所有自製作品扁平清單（排除跨海儀表板傳送門，計 10 款原創作品）
+// 取得所有自製作品扁平清單（排除跨海儀表板傳送門，計 13 款原創作品）
 export function getAllSelfMadeWorks() {
   const list = [];
   for (const island of ISLANDS) {
-    if (island.isHub || island.isPortal) continue;
+    if (island.isHub) continue;
     for (const work of island.works) {
+      if (work.isPortalLink) continue;
       list.push({
         ...work,
         islandId: island.id,

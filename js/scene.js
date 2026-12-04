@@ -322,10 +322,11 @@ export class IslandScene {
       pin.appendChild(codeSpan);
       pin.appendChild(nameSpan);
 
-      if (!island.isHub && !island.isPortal && island.works.length > 0) {
+      const selfWorkCount = (island.works || []).filter(w => !w.isPortalLink).length;
+      if (!island.isHub && selfWorkCount > 0) {
         const countSpan = document.createElement('span');
         countSpan.className = 'pin-count';
-        countSpan.textContent = island.works.length + '件';
+        countSpan.textContent = selfWorkCount + '件';
         pin.appendChild(countSpan);
       }
 
