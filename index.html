@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>祐誠作品島｜Yucheng Works Island</title>
-  <meta name="description" content="祐誠老師原創 13 款教學遊戲、班級經營、設計工具與心靈療癒網頁的 3D 互動六角浮島。">
+  <meta name="description" content="祐誠老師原創 19 款教學遊戲、班級經營、設計工具與心靈療癒網頁的 3D 互動六角浮島。">
   <meta name="theme-color" content="#90AFC5">
 
   <!-- Fonts -->
@@ -48,13 +48,13 @@
         <button type="button" class="btn-collapse" id="btnCollapseHero" title="收合或展開簡介">－</button>
       </div>
       <div class="hero-meta">
-        <span>6 座主題與港灣島 · 13 件原創自製作品</span>
+        <span>6 座主題與港灣島 · 19 件原創自製作品</span>
         <span class="passport-pill" id="passportPill">探索護照 0 / 6</span>
       </div>
-      <p class="hero-sub">點選海面上的六角浮島，探索課堂互動遊戲、班級經營、配色閱讀與教師療癒小站。</p>
+      <p class="hero-sub">點選海面上的六角浮島，支援站內即時預覽、課堂 QR Code 與日夜光影探索。</p>
       <nav class="hero-links" aria-label="快捷導覽">
         <a class="hero-link" href="works.html">📋 文字版作品總覽</a>
-        <a class="hero-link" href="https://star1123-cheng.github.io/AI-Tools-Dashboard/" target="_blank" rel="noopener noreferrer">🧭 前往 147 款 AI 教學工具儀表板 ↗</a>
+        <a class="hero-link" href="https://star1123-cheng.github.io/AI-Tools-Dashboard/" target="_blank" rel="noopener noreferrer">🧭 前往 157 款 AI 教學工具儀表板 ↗</a>
       </nav>
     </section>
 
@@ -142,7 +142,7 @@
   <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
     <div class="modal-box">
       <div class="modal-head">
-        <h2 id="searchModalTitle">🔎 搜尋祐誠老師自製作品（13 件）</h2>
+        <h2 id="searchModalTitle">🔎 搜尋祐誠老師自製作品（19 件）</h2>
         <button type="button" class="btn-close" id="btnCloseSearch">✕</button>
       </div>
       <div class="modal-content">
@@ -176,6 +176,34 @@
             ⛵ 帶著小夥伴登島！
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Website Live Preview Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="modal-box preview-box">
+      <div class="modal-head preview-head">
+        <div class="preview-head-left">
+          <span id="previewIcon" style="font-size: 1.25rem;">🌐</span>
+          <h2 id="previewModalTitle" class="preview-head-title">網站預覽</h2>
+          <span id="previewHostBadge" class="preview-host-badge"></span>
+        </div>
+        <div class="preview-head-right">
+          <div class="vp-switch" id="previewVpSwitch" aria-label="切換預覽裝置尺寸">
+            <button type="button" class="vp-btn active" data-vp="desktop">🖥️ 桌面</button>
+            <button type="button" class="vp-btn" data-vp="tablet">📱 平板</button>
+            <button type="button" class="vp-btn" data-vp="mobile">📲 手機</button>
+          </div>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="previewOpenNew" style="flex: none; min-width: auto; padding: 7px 14px; font-size: 0.82rem;">新分頁開啟 ↗</a>
+          <button type="button" class="btn-secondary" id="previewCopyBtn" style="padding: 7px 11px; font-size: 0.82rem;">📋 複製</button>
+          <button type="button" class="btn-close" id="btnClosePreview" title="關閉預覽">✕</button>
+        </div>
+      </div>
+      <div class="preview-stage" id="previewStage"></div>
+      <div class="preview-foot">
+        <span id="previewFootNote">提示：正在站內互動預覽；若需完整全螢幕體驗請點「新分頁開啟 ↗」。</span>
+        <button type="button" class="btn-secondary" id="btnForceIframe" style="display: none; padding: 5px 10px; font-size: 0.76rem;">仍要嘗試內嵌載入</button>
       </div>
     </div>
   </div>

@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   tagline: '國小教學遊戲 × 班級經營 × 設計工具 × 心靈療癒的 3D 數位群島',
   author: '祐誠老師',
   dashboardUrl: 'https://star1123-cheng.github.io/AI-Tools-Dashboard/',
-  dashboardLabel: 'AI 教學工具儀表板（147 款）'
+  dashboardLabel: 'AI 教學工具儀表板（157 款）'
 };
 
 export const ANIMAL_COMPANIONS = [
@@ -31,7 +31,7 @@ export const ISLANDS = [
     code: '00',
     name: '序章港灣',
     zone: '入口起點',
-    subtitle: '歡迎登島！從中央燈塔出發，探索祐誠老師的 13 款原創教學與生活網頁作品。',
+    subtitle: '歡迎登島！從中央燈塔出發，探索祐誠老師的 19 款原創教學與生活網頁作品。',
     q: 0,
     r: 0,
     elevation: 0.45,
@@ -91,6 +91,7 @@ export const ISLANDS = [
         fullDesc: '結合色彩塗鴉射擊感與學科答題機制的互動學習遊戲，讓學生在快節奏的顏料攻防中邊玩邊複習。',
         url: 'https://paint-battle-tw.netlify.app/',
         hostType: 'Netlify Web App',
+        embeddable: false,
         icon: '🎨',
         tags: ['遊戲化學習', '互動射擊', '課堂複習']
       },
@@ -101,6 +102,7 @@ export const ISLANDS = [
         fullDesc: '專為國小高年級的學生設計。拆分為 6 個獨立單節課互動網頁，實現跨節課、跨電腦進度接力，引導學生一步步體驗 Vibe Coding 創作樂趣。',
         url: 'https://star1123-cheng.github.io/vibe-coding-game-lab/',
         hostType: 'GitHub Pages',
+        embeddable: true,
         icon: '💻',
         tags: ['學習單', '遊戲化學習', 'Vibe Coding']
       },
@@ -111,8 +113,31 @@ export const ISLANDS = [
         fullDesc: '結合策略出牌與數學運算的互動卡牌對戰遊戲，讓學生在競技思考中練就敏銳數感。',
         url: 'https://mathcard-arena.vercel.app/',
         hostType: 'Vercel Web App',
+        embeddable: false,
         icon: '🃏',
         tags: ['遊戲化學習', '數學卡牌', '課堂競技']
+      },
+      {
+        id: 'pdca-tower',
+        name: 'PDCA互動教學網站',
+        shortDesc: '收集積木，蓋出你的 PDCA 塔',
+        fullDesc: '透過趣味積木堆疊體驗 Plan-Do-Check-Act 循環思維，讓學生在動手蓋塔中自然內化反思與改進流程。',
+        url: 'https://claude.ai/artifact/2vJugyKWJoZeKz7fHRWyJt',
+        hostType: 'Claude Artifact',
+        embeddable: false,
+        icon: '🧱',
+        tags: ['遊戲化學習', 'PDCA 思維', '素養備課']
+      },
+      {
+        id: 'tokyo-magnitude-8',
+        name: '東京地震8.0 教學素材',
+        shortDesc: '防災教育、生命教育',
+        fullDesc: '結合《東京地震 8.0》情境設計的防災教育與生命教育課堂教學素材庫，引導高年級學生思考災難應變與人際互助。',
+        url: 'https://github.com/star1123-cheng/Tokyo-Magnitude-8.0',
+        hostType: 'GitHub Repo',
+        embeddable: false,
+        icon: '🌋',
+        tags: ['防災教育', '生命教育', '素養備課']
       }
     ]
   },
@@ -175,8 +200,20 @@ export const ISLANDS = [
         fullDesc: '趣味與實用兼具的教室音量管理神器！即時偵測環境分貝，只要班上太吵突破門檻就會自動跳出數學挑戰題，讓秩序維護變得妙趣橫生。',
         url: 'https://star1123-cheng.github.io/noise-point/',
         hostType: 'GitHub Pages',
+        embeddable: true,
         icon: '🔊',
         tags: ['班級經營', '音量管理', '數學趣味']
+      },
+      {
+        id: 'wordcloud-interactive',
+        name: '文字雲互動網站',
+        shortDesc: '發表問題、提出解法、投票、心得',
+        fullDesc: '專為班級討論與專題探究設計的即時互動文字雲，支援學生發表問題、提出解法、同儕投票與反思心得投影。',
+        url: 'https://star1123-cheng.github.io/class602-space-capsule/challenge-lesson/screen.html',
+        hostType: 'GitHub Pages',
+        embeddable: true,
+        icon: '☁️',
+        tags: ['班級經營', '即時互動', '文字雲']
       }
     ]
   },
@@ -212,6 +249,7 @@ export const ISLANDS = [
         fullDesc: '專為平板與電腦閱讀外文論文打造的沉浸式中英並排翻譯工具，支援逐段對照、原檔 PDF 檢視、劃記筆記與術語表管理。',
         url: 'https://yiflow.pages.dev/',
         hostType: 'Cloudflare Pages',
+        embeddable: false,
         icon: '📖',
         tags: ['PDF 工具', '論文翻譯', '中英同步']
       }
@@ -249,8 +287,31 @@ export const ISLANDS = [
         fullDesc: '清爽直覺的個人追劇進度儀錶板，輕鬆管理正在追的影集集數、待看清單與更新提醒（採邀請制使用）。',
         url: 'https://drama-tracker-jj7.pages.dev',
         hostType: 'Cloudflare Pages',
+        embeddable: true,
         icon: '🎬',
         tags: ['生活工具', '追劇進度', '邀請制']
+      },
+      {
+        id: 'tarot-fortune',
+        name: '塔羅牌算命',
+        shortDesc: '偉特塔羅（Rider-Waite）體系・手機版',
+        fullDesc: '本頁採用最廣為流傳的偉特塔羅（Rider-Waite）體系，專為手機直覺操作打造的療癒抽牌與牌義指引體驗。',
+        url: 'https://muse.ai/s/ta-luo-pai-gong-kai-ban-dd7kxesxoxnxv7xr/baylZRqzCL98H44sfzPll5qQ0L9k01obwQ2Vbqv9kFA',
+        hostType: 'Muse Web App',
+        embeddable: false,
+        icon: '🔮',
+        tags: ['療癒生活', '塔羅占卜', '手機專用']
+      },
+      {
+        id: 'chinese-fortune-app',
+        name: '中國命理 App',
+        shortDesc: '籤詩、易經占卜、測字、八字、紫微斗數、姓名學、黃曆與生肖運勢',
+        fullDesc: '整合傳統文化與數位互動的多功能命理小站，涵蓋求籤、易經占卜、測字、八字、紫微斗數、姓名學、黃曆與生肖運勢。',
+        url: 'https://muse.ai/s/zhong-guo-ming-li-app-gong-kai-ban-jl7kxkwxooxpxdxt/RVtbQRHag3MkT0VxlwablBQsGbiJiP_kBnrepmuiK94',
+        hostType: 'Muse Web App',
+        embeddable: false,
+        icon: '☯️',
+        tags: ['療癒生活', '易經命理', '文化探索']
       }
     ]
   },
@@ -259,7 +320,7 @@ export const ISLANDS = [
     code: '06',
     name: '工具全覽港',
     zone: '圖鑑與跨海傳送',
-    subtitle: '收錄網站原理入門圖鑑，並可搭船直達 147 款完整 AI 教學工具儀表板！',
+    subtitle: '收錄網站原理圖鑑與 Claude 外掛目錄，並可搭船直達 157 款完整 AI 教學工具儀表板！',
     q: 0,
     r: -1,
     elevation: 0.12,
@@ -277,25 +338,38 @@ export const ISLANDS = [
         fullDesc: '以視覺化圖鑑方式拆解網頁前端、後端、伺服器、網域與互動元素，幫助零基礎師生快速看懂網站是如何運作的。',
         url: 'https://claude.ai/artifact/Uox6uK9VRhmNh6ejjQvBYJ',
         hostType: 'Claude Artifact',
+        embeddable: false,
         icon: '🗺️',
         tags: ['網站基礎', 'UI', '素養備課']
       },
       {
+        id: 'claude-plugins-directory',
+        name: 'Claude 外掛目錄',
+        shortDesc: '已驗證 1,901 個（Anthropic 官方 104、合作夥伴驗證 1,797）',
+        fullDesc: '完整整理與檢索 1,901 個已驗證 Claude 外掛與擴充工具目錄，涵蓋 Anthropic 官方 104 款與合作夥伴驗證 1,797 款。',
+        url: 'https://claude.ai/artifact/Xm2aF72gdkKncHCDUvfGjN',
+        hostType: 'Claude Artifact',
+        embeddable: false,
+        icon: '🧩',
+        tags: ['Claude', '外掛目錄', '效率工具']
+      },
+      {
         id: 'ai-tools-dashboard',
         name: 'AI 教育與教學工具全彙整 智慧儀表板',
-        shortDesc: '收錄 147 款教育現場實用 AI 工具與教學資源',
+        shortDesc: '收錄 157 款教育現場實用 AI 工具與教學資源',
         fullDesc: '涵蓋自製網站、綜合教學平台、學科與特教教材、測驗評量與班管、創意遊戲與行政評語六大分類，支援即時搜尋、收藏與 JSON／CSV 匯出。',
         url: 'https://star1123-cheng.github.io/AI-Tools-Dashboard/',
         hostType: 'GitHub Pages',
+        embeddable: true,
         icon: '🧭',
         isPortalLink: true,
-        tags: ['147 款工具', '六大分類', '跨海傳送']
+        tags: ['157 款工具', '六大分類', '跨海傳送']
       }
     ]
   }
 ];
 
-// 取得所有自製作品扁平清單（排除跨海儀表板傳送門，計 13 款原創作品）
+// 取得所有自製作品扁平清單（排除跨海儀表板傳送門，計 19 款原創作品）
 export function getAllSelfMadeWorks() {
   const list = [];
   for (const island of ISLANDS) {

@@ -223,10 +223,10 @@ function openIslandDrawer(islandId) {
     portalHint.className = 'work-card';
     const pTitle = document.createElement('div');
     pTitle.className = 'work-name';
-    pTitle.textContent = '🧭 想找更多 147 款教學 AI 工具？';
+    pTitle.textContent = '🧭 想找更多 157 款教學 AI 工具？';
     const pDesc = document.createElement('p');
     pDesc.className = 'work-desc';
-    pDesc.textContent = '本座作品島專收祐誠老師 13 款原創自製網站；完整 147 款教育 AI 工具彙整請前往智慧儀表板。';
+    pDesc.textContent = '本座作品島專收祐誠老師 19 款原創自製網站；完整 157 款教育 AI 工具彙整請前往智慧儀表板。';
     const pAct = document.createElement('div');
     pAct.className = 'work-actions';
     const pLink = document.createElement('a');
@@ -287,6 +287,12 @@ function openIslandDrawer(islandId) {
     openBtn.rel = 'noopener noreferrer';
     openBtn.textContent = '開啟作品 ↗';
 
+    const previewBtn = document.createElement('button');
+    previewBtn.type = 'button';
+    previewBtn.className = 'btn-secondary';
+    previewBtn.textContent = '👁️ 預覽';
+    previewBtn.addEventListener('click', () => openPreviewModal(work));
+
     const copyBtn = document.createElement('button');
     copyBtn.type = 'button';
     copyBtn.className = 'btn-secondary';
@@ -313,7 +319,7 @@ function openIslandDrawer(islandId) {
       qrPanel.classList.toggle('open');
     });
 
-    actions.append(openBtn, copyBtn, qrBtn);
+    actions.append(openBtn, previewBtn, copyBtn, qrBtn);
     card.append(top, descEl, tagsWrap, actions, qrPanel);
     bodyEl.appendChild(card);
   });
@@ -420,6 +426,15 @@ function renderSearchResults(query = '') {
       openIslandDrawer(w.islandId);
     });
 
+    const previewBtn = document.createElement('button');
+    previewBtn.type = 'button';
+    previewBtn.className = 'btn-secondary';
+    previewBtn.textContent = '👁️ 預覽';
+    previewBtn.addEventListener('click', () => {
+      document.getElementById('searchModal').classList.remove('open');
+      openPreviewModal(w);
+    });
+
     const goLink = document.createElement('a');
     goLink.className = 'btn-primary';
     goLink.style.minWidth = 'auto';
@@ -429,7 +444,7 @@ function renderSearchResults(query = '') {
     goLink.rel = 'noopener noreferrer';
     goLink.textContent = '開啟 ↗';
 
-    acts.append(flyBtn, goLink);
+    acts.append(flyBtn, previewBtn, goLink);
     row.append(info, acts);
     container.appendChild(row);
   });
@@ -495,6 +510,105 @@ function initVisitorModal() {
     const aObj = ANIMAL_COMPANIONS.find(a => a.id === selectedAnimal);
     showToast(`${aObj ? aObj.emoji : '🏝️'} 歡迎登島！小夥伴已降落於群島上`);
   });
+}
+
+// Website Live Preview Modal Controller
+let activePreviewWork = null;
+let activePreviewVp = 'desktop';
+
+function renderPreviewIframe(work) {
+  const stage = document.getElementById('previewStage');
+  const forceBtn = document.getElementById('btnForceIframe');
+  const note = document.getElementById('previewFootNote');
+  stage.replaceChildren();
+  forceBtn.style.display = 'none';
+
+  const shell = document.createElement('div');
+  shell.id = 'previewFrameShell';
+  shell.className = 'preview-frame-shell' + (activePreviewVp === 'tablet' ? ' vp-tablet' : (activePreviewVp === 'mobile' ? ' vp-mobile' : ''));
+
+  const loader = document.createElement('div');
+  loader.className = 'preview-loading';
+  loader.textContent = '⏳ 正在載入互動預覽畫面...';
+
+  const iframe = document.createElement('iframe');
+  iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
+  iframe.setAttribute('referrerpolicy', 'no-referrer');
+  iframe.title = work.name;
+  iframe.src = work.url;
+  iframe.addEventListener('load', () => {
+    loader.style.display = 'none';
+  });
+
+  shell.append(loader, iframe);
+  stage.appendChild(shell);
+  note.textContent = '提示：可直接在視窗內互動試用；右上角可切換桌面／平板／手機寬度，或點「新分頁開啟 ↗」。';
+}
+
+function renderPreviewFallback(work) {
+  const stage = document.getElementById('previewStage');
+  const forceBtn = document.getElementById('btnForceIframe');
+  const note = document.getElementById('previewFootNote');
+  stage.replaceChildren();
+  forceBtn.style.display = 'inline-flex';
+
+  const card = document.createElement('div');
+  card.className = 'preview-fallback-card';
+
+  const ico = document.createElement('div');
+  ico.className = 'preview-fallback-icon';
+  ico.textContent = work.icon || '🌐';
+
+  const title = document.createElement('h3');
+  title.className = 'work-name';
+  title.style.fontSize = '1.18rem';
+  title.textContent = work.name;
+
+  const desc = document.createElement('p');
+  desc.className = 'preview-fallback-desc';
+  desc.textContent = work.fullDesc || work.shortDesc;
+
+  const qrWrap = document.createElement('div');
+  qrWrap.className = 'preview-qr-wrap';
+  qrWrap.appendChild(createQrSvgElement(work.url));
+
+  const tip = document.createElement('div');
+  tip.className = 'preview-fallback-note';
+  tip.textContent = `此作品託管於 ${work.hostType}，該平台啟用瀏覽器防內嵌安全政策（X-Frame-Options / CSP），為避免顯示空白框已自動呈現摘要與 QR Code。`;
+
+  const openCta = document.createElement('a');
+  openCta.className = 'btn-primary';
+  openCta.href = work.url;
+  openCta.target = '_blank';
+  openCta.rel = 'noopener noreferrer';
+  openCta.style.flex = 'none';
+  openCta.style.padding = '10px 24px';
+  openCta.textContent = '🚀 立即在新分頁開啟完整作品 ↗';
+
+  card.append(ico, title, desc, qrWrap, tip, openCta);
+  stage.appendChild(card);
+  note.textContent = '來源平台限制 iframe 嵌入，您可以直接掃描 QR Code 或點擊按鈕於新分頁開啟。';
+}
+
+function openPreviewModal(work) {
+  activePreviewWork = work;
+  document.getElementById('previewIcon').textContent = work.icon || '🌐';
+  document.getElementById('previewModalTitle').textContent = work.name;
+  document.getElementById('previewHostBadge').textContent = work.hostType || 'Web App';
+  document.getElementById('previewOpenNew').href = work.url;
+
+  if (work.embeddable === false) {
+    renderPreviewFallback(work);
+  } else {
+    renderPreviewIframe(work);
+  }
+  document.getElementById('previewModal').classList.add('open');
+}
+
+function closePreviewModal() {
+  document.getElementById('previewModal').classList.remove('open');
+  document.getElementById('previewStage').replaceChildren();
+  activePreviewWork = null;
 }
 
 // Bootstrap App
@@ -655,16 +769,38 @@ function boot() {
     renderSearchResults(e.target.value);
   });
 
-  ['searchModal', 'visitorModal'].forEach((id) => {
+  ['searchModal', 'visitorModal', 'previewModal'].forEach((id) => {
     const modal = document.getElementById(id);
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('open');
+      if (e.target === modal) {
+        if (id === 'previewModal') closePreviewModal();
+        else modal.classList.remove('open');
+      }
     });
+  });
+
+  document.getElementById('btnClosePreview').addEventListener('click', closePreviewModal);
+  document.getElementById('previewCopyBtn').addEventListener('click', () => {
+    if (activePreviewWork) copyLink(activePreviewWork.url);
+  });
+  document.getElementById('btnForceIframe').addEventListener('click', () => {
+    if (activePreviewWork) renderPreviewIframe(activePreviewWork);
+  });
+  document.getElementById('previewVpSwitch').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-vp]');
+    if (!btn) return;
+    activePreviewVp = btn.dataset.vp;
+    document.querySelectorAll('#previewVpSwitch .vp-btn').forEach(b => b.classList.toggle('active', b === btn));
+    const shell = document.getElementById('previewFrameShell');
+    if (shell) {
+      shell.className = 'preview-frame-shell' + (activePreviewVp === 'tablet' ? ' vp-tablet' : (activePreviewVp === 'mobile' ? ' vp-mobile' : ''));
+    }
   });
 
   // Keyboard Escape
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      closePreviewModal();
       document.getElementById('searchModal').classList.remove('open');
       document.getElementById('visitorModal').classList.remove('open');
       morePop.classList.remove('open');
