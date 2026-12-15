@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   tagline: '國小教學遊戲 × 班級經營 × 設計工具 × 心靈療癒的 3D 數位群島',
   author: '祐誠老師',
   dashboardUrl: 'https://star1123-cheng.github.io/AI-Tools-Dashboard/',
-  dashboardLabel: 'AI 教學工具儀表板（157 款）'
+  dashboardLabel: 'AI 教學工具儀表板（160 款）'
 };
 
 export const ANIMAL_COMPANIONS = [
@@ -31,7 +31,7 @@ export const ISLANDS = [
     code: '00',
     name: '序章港灣',
     zone: '入口起點',
-    subtitle: '歡迎登島！從中央燈塔出發，探索祐誠老師的 19 款原創教學與生活網頁作品。',
+    subtitle: '歡迎登島！從中央燈塔出發，探索祐誠老師的 21 款原創教學與生活網頁作品。',
     q: 0,
     r: 0,
     elevation: 0.45,
@@ -138,6 +138,17 @@ export const ISLANDS = [
         embeddable: false,
         icon: '🌋',
         tags: ['防災教育', '生命教育', '素養備課']
+      },
+      {
+        id: 'ai-course-upper-grade',
+        name: '高年級 AI 探險學院',
+        shortDesc: 'Gemini 提問家教與 NotebookLM 知識整理，含任務與 Classroom 繳交站',
+        fullDesc: '從 Gemini 提問家教到 NotebookLM 知識整理神器！每堂課都有一般任務、進階挑戰與 Classroom 一鍵繳交站，專為國小高年級設計的 AI 素養探索課程。',
+        url: 'https://star1123-cheng.github.io/AI-Course-for-Upper-Grade-Students/',
+        hostType: 'GitHub Pages',
+        embeddable: true,
+        icon: '🚀',
+        tags: ['AI 課程', 'Gemini', 'NotebookLM']
       }
     ]
   },
@@ -320,7 +331,7 @@ export const ISLANDS = [
     code: '06',
     name: '工具全覽港',
     zone: '圖鑑與跨海傳送',
-    subtitle: '收錄網站原理圖鑑與 Claude 外掛目錄，並可搭船直達 157 款完整 AI 教學工具儀表板！',
+    subtitle: '收錄網站原理圖鑑、Claude 外掛與簡報 Skill 目錄，並可搭船直達 160 款完整 AI 教學工具儀表板！',
     q: 0,
     r: -1,
     elevation: 0.12,
@@ -354,22 +365,33 @@ export const ISLANDS = [
         tags: ['Claude', '外掛目錄', '效率工具']
       },
       {
+        id: 'github-slides-skill-selector',
+        name: 'GitHub 簡報 Skill 選型工具',
+        shortDesc: '收錄 495 個簡報製作、美編、設計與資料／文件轉簡報項目',
+        fullDesc: '收錄 495 個 GitHub 簡報製作、美編、設計與資料／文件轉簡報 Skill 項目，提供互動檢索與快速選型參考。',
+        url: 'https://muse.ai/s/jian-bao-skill-hu-dong-sou-b4617631-xhxp7lbzxtfxu4xb/Gd7vZvgjDzleGl0FCYqBnQ6EgE5OvNG4PxCy1iVTYW0',
+        hostType: 'Muse Web App',
+        embeddable: false,
+        icon: '📊',
+        tags: ['簡報 Skill', '工具目錄', '互動選型']
+      },
+      {
         id: 'ai-tools-dashboard',
         name: 'AI 教育與教學工具全彙整 智慧儀表板',
-        shortDesc: '收錄 157 款教育現場實用 AI 工具與教學資源',
+        shortDesc: '收錄 160 款教育現場實用 AI 工具與教學資源',
         fullDesc: '涵蓋自製網站、綜合教學平台、學科與特教教材、測驗評量與班管、創意遊戲與行政評語六大分類，支援即時搜尋、收藏與 JSON／CSV 匯出。',
         url: 'https://star1123-cheng.github.io/AI-Tools-Dashboard/',
         hostType: 'GitHub Pages',
         embeddable: true,
         icon: '🧭',
         isPortalLink: true,
-        tags: ['157 款工具', '六大分類', '跨海傳送']
+        tags: ['160 款工具', '六大分類', '跨海傳送']
       }
     ]
   }
 ];
 
-// 取得所有自製作品扁平清單（排除跨海儀表板傳送門，計 19 款原創作品）
+// 取得所有自製作品扁平清單（排除跨海儀表板傳送門，計 21 款原創作品）
 export function getAllSelfMadeWorks() {
   const list = [];
   for (const island of ISLANDS) {

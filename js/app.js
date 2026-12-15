@@ -223,10 +223,10 @@ function openIslandDrawer(islandId) {
     portalHint.className = 'work-card';
     const pTitle = document.createElement('div');
     pTitle.className = 'work-name';
-    pTitle.textContent = '🧭 想找更多 157 款教學 AI 工具？';
+    pTitle.textContent = '🧭 想找更多 160 款教學 AI 工具？';
     const pDesc = document.createElement('p');
     pDesc.className = 'work-desc';
-    pDesc.textContent = '本座作品島專收祐誠老師 19 款原創自製網站；完整 157 款教育 AI 工具彙整請前往智慧儀表板。';
+    pDesc.textContent = '本座作品島專收祐誠老師 21 款原創自製網站；完整 160 款教育 AI 工具彙整請前往智慧儀表板。';
     const pAct = document.createElement('div');
     pAct.className = 'work-actions';
     const pLink = document.createElement('a');
